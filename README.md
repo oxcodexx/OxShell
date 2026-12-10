@@ -21,7 +21,7 @@
 
 ---
 
-## ◈ About
+## ム  About
 
 **OxShell** is a mini command-line shell written in Python.
 
@@ -29,7 +29,7 @@ It comes with variable handling, arithmetic operations, basic conditions, loops 
 
 No complicated setup. Just Python and a terminal.
 
-## ◈ Features
+## ⎙ Features
 
 <table>
   <tr>
@@ -76,7 +76,7 @@ No complicated setup. Just Python and a terminal.
 
 ---
 
-## ◈ Installation
+## 〄 Installation
 
 Choose your platform and get started.
 
@@ -170,7 +170,7 @@ python3 main.py
 
 ---
 
-## ◈ Commands
+## ⤹🜲› Commands
 
 | Command | Description |
 |:---|:---|
@@ -264,7 +264,7 @@ OxShell/
 
 ---
 
-## ◈ Support the Developer
+## ☕︎ Support the Developer
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=rounded&height=155&color=0:09090b,30:292524,60:78350f,100:451a03&text=BUY%20ME%20A%20COFFEE&fontSize=35&fontColor=ffffff&fontAlignY=43&desc=A%20LITTLE%20COFFEE%20GOES%20A%20LONG%20WAY&descSize=12&descColor=FDE68A&descAlignY=72&animation=fadeIn" width="100%">
@@ -278,7 +278,7 @@ OxShell/
 
 ---
 
-## ◈ Developer
+## </> Developer
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=rounded&height=175&color=0:020617,25:111827,50:334155,75:1e293b,100:020617&text=OMNEX&fontSize=72&fontColor=FFFFFF&fontAlignY=43&desc=DEVELOPED%20BY%20OMNEX&descSize=14&descColor=94A3B8&descAlignY=72&animation=fadeIn" width="100%">
