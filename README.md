@@ -1,172 +1,136 @@
-# 🜲 OxShell
+# OxShell
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rounded&color=0:09090b,50:171717,100:292524&height=220&section=header&text=OxShell&fontSize=85&fontColor=ffffff&fontAlignY=45&desc=MADE%20BY%20OMNEX%20%E2%80%A2%20MADE%20IN%20PYTHON&descSize=15&descAlignY=72&animation=fadeIn" width="100%">
-</p>
+\<p align="center">   \<img src="[https://capsule-render.vercel.app/api?type=rect&height=260&color=0:050505,30:111827,65:172554,100:050505&text=OxShell&fontSize=100&fontColor=FFFFFF&fontAlignY=43&desc=MADE%20BY%20OMNEX%20%20%7C%20%20MADE%20IN%20PYTHON&descSize=17&descColor=9CA3AF&descAlignY=68&animation=fadeIn](https://capsule-render.vercel.app/api?type=rect\&height=260\&color=0:050505,30:111827,65:172554,100:050505\&text=OxShell\&fontSize=100\&fontColor=FFFFFF\&fontAlignY=43\&desc=MADE%20BY%20OMNEX%20%20%7C%20%20MADE%20IN%20PYTHON\&descSize=17\&descColor=9CA3AF\&descAlignY=68\&animation=fadeIn)" width="100%"> \</p>
 
-<p align="center">
-  <b>A small shell. Built from scratch.</b>
-  <br>
-  A Python-powered command-line environment for everyday terminal-style operations.
-</p>
+\<p align="center">   \<b>A custom shell written in Python.\</b>   \<br>   Variables, calculations, conditions and filesystem commands in one terminal. \</p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/MADE%20BY-OMNEX-black?style=for-the-badge">
-  <img src="https://img.shields.io/badge/MADE%20IN-PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white">
-  <img src="https://img.shields.io/badge/VERSION-1.0-222222?style=for-the-badge">
-</p>
+\<p align="center">   \<img src="[https://img.shields.io/badge/PYTHON-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/PYTHON-3.10%2B-3776AB?style=for-the-badge\&logo=python\&logoColor=white)">   \<img src="[https://img.shields.io/badge/BUILT_BY-OMNEX-171717?style=for-the-badge](https://img.shields.io/badge/BUILT_BY-OMNEX-171717?style=for-the-badge)">   \<img src="[https://img.shields.io/badge/PLATFORM-4_OS-2563EB?style=for-the-badge](https://img.shields.io/badge/PLATFORM-4_OS-2563EB?style=for-the-badge)"> \</p>
 
----
+\<p align="center">   \<img src="[https://capsule-render.vercel.app/api?type=rect&height=2&color=0:050505,50:3B82F6,100:050505](https://capsule-render.vercel.app/api?type=rect\&height=2\&color=0:050505,50:3B82F6,100:050505)" width="100%"> \</p>
 
-## ◈ About
+## 01 / Overview
 
-**OxShell** is a mini command-line shell written in Python.
+OxShell is a lightweight command-line environment built with Python.
 
-It comes with variable handling, arithmetic operations, basic conditions, loops and filesystem commands — all inside one simple terminal interface.
+It has its own command handling, variable storage, arithmetic operations, basic comparisons, loops and filesystem utilities.
 
-No complicated setup. Just Python and a terminal.
+The goal is simple: a compact shell that runs directly from a Python file.
 
-## ◈ Features
+## 02 / Features
 
-| Feature | Description |
-|:--|:--|
-| Variables | Store and access values |
-| Arithmetic | Basic mathematical operations |
-| Conditions | Compare values |
-| Loops | Basic range iteration |
-| Input | Accept user input |
-| Echo | Display text and variables |
-| Filesystem | Create, read, copy and remove files |
-| Navigation | Move between directories |
-| User | Display current username |
+\<table>   \<tr>     \<td width="50%">       \<h3>01. Variables\</h3>       Store, access and delete values.     \</td>     \<td width="50%">       \<h3>02. Arithmetic\</h3>       Perform calculations without spaces.     \</td>   \</tr>   \<tr>     \<td>       \<h3>03. Conditions\</h3>       Compare values with operators.     \</td>     \<td>       \<h3>04. Loops\</h3>       Run basic range iterations.     \</td>   \</tr>   \<tr>     \<td>       \<h3>05. Filesystem\</h3>       Create, read, copy and remove files.     \</td>     \<td>       \<h3>06. Navigation\</h3>       Browse and change directories.     \</td>   \</tr> \</table>
 
----
+## 03 / Installation
 
-## ◈ Installation
+Choose your operating system.
 
-Choose your platform and get started.
-
-### 🐧 Linux
-
-<p align="center">
-  <img src="https://cdn.simpleicons.org/linux/FCC624" width="85">
-</p>
+### \<img src="[https://cdn.simpleicons.org/linux/FCC624](https://cdn.simpleicons.org/linux/FCC624)" width="21" height="21" align="center"> Linux
 
 ```bash
+# Debian / Ubuntu
+sudo apt update
+sudo apt install python3 git
+
+# Get OxShell
 git clone https://github.com/oxcodexx/OxShell.git
 cd OxShell
+
+# Launch
 python3 main.py
 ```
 
-If Python is not installed:
-
-**Ubuntu / Debian**
-```bash
-sudo apt update
-sudo apt install python3 git
-```
-
 **Arch Linux**
+
 ```bash
 sudo pacman -S python git
+git clone https://github.com/oxcodexx/OxShell.git
+cd OxShell
+python main.py
 ```
 
-### 📱 Termux
-
-<p align="center">
-  <img src="https://cdn.simpleicons.org/termux/000000" width="85">
-</p>
-
-Open Termux and run:
+### \<img src="[https://commons.wikimedia.org/wiki/Special\:FilePath/Termux.svg](https://commons.wikimedia.org/wiki/Special\:FilePath/Termux.svg)" width="22" height="22" align="center"> Termux / Android
 
 ```bash
 pkg update && pkg upgrade
 pkg install python git
-```
 
-Clone and launch:
-
-```bash
 git clone https://github.com/oxcodexx/OxShell.git
 cd OxShell
+
 python main.py
 ```
 
-### 🪟 Windows
+### \<img src="[https://cdn.simpleicons.org/windows11/0078D4](https://cdn.simpleicons.org/windows11/0078D4)" width="22" height="22" align="center"> Windows
 
-<p align="center">
-  <img src="https://cdn.simpleicons.org/windows/0078D4" width="85">
-</p>
-
-Install Python and Git, then open PowerShell or Git Bash:
+Install Python 3 and Git, then open PowerShell or Git Bash.
 
 ```powershell
 git clone https://github.com/oxcodexx/OxShell.git
 cd OxShell
+
 python main.py
 ```
 
-If `python` doesn't work, try:
+If Python is available through the Windows launcher:
 
 ```powershell
 py main.py
 ```
 
-### 🍎 macOS
+### \<img src="[https://cdn.simpleicons.org/apple/FFFFFF](https://cdn.simpleicons.org/apple/FFFFFF)" width="22" height="22" align="center"> macOS
 
-<p align="center">
-  <img src="https://cdn.simpleicons.org/apple/FFFFFF" width="85">
-</p>
-
-Install Git and Python 3 if needed:
+Install Python 3 and Git. With Homebrew:
 
 ```bash
 brew install python git
 ```
 
-Clone and launch:
+Clone and run:
 
 ```bash
 git clone https://github.com/oxcodexx/OxShell.git
 cd OxShell
+
 python3 main.py
 ```
 
 ---
 
-## ◈ Commands
+## 04 / Command Reference
 
-| Command | Description |
-|:--|:--|
-| `echo` | Print text or variables |
-| `x = 10` | Create a variable |
-| `len` | Get text length |
-| `type` | Check variable type |
-| `del` | Delete a variable |
-| `input` | Receive user input |
-| `if` | Compare values |
-| `for` | Iterate over a range |
-| `ls` | List files |
-| `pwd` | Show current directory |
-| `cd` | Change directory |
-| `mkdir` | Create a folder |
-| `touch` | Create a file |
-| `rm` | Remove a file |
-| `cat` | Read a file |
-| `cp` | Copy a file |
-| `whoami` | Show current user |
-| `clear` | Clear the terminal |
-| `q` | Exit OxShell |
+| Command  | Function                  |
+| :------- | :------------------------ |
+| `echo`   | Display text or variables |
+| `x = 10` | Store a variable          |
+| `len`    | Get string length         |
+| `type`   | Identify variable type    |
+| `del`    | Delete a variable         |
+| `input`  | Receive user input        |
+| `if`     | Compare values            |
+| `for`    | Iterate over a range      |
+| `ls`     | List directory contents   |
+| `pwd`    | Show current directory    |
+| `cd`     | Change directory          |
+| `mkdir`  | Create a directory        |
+| `touch`  | Create a file             |
+| `rm`     | Remove a file             |
+| `cat`    | Read a file               |
+| `cp`     | Copy a file               |
+| `whoami` | Display current username  |
+| `clear`  | Clear the terminal        |
+| `q`      | Exit OxShell              |
 
-## ◈ Quick Look
+## 05 / Examples
 
-**Variables**
+**Variable handling**
+
 ```bash
 name = OmneX
 echo name
 ```
 
-**Mathematics**
+**Arithmetic**
+
 ```bash
 2+2
 10*5
@@ -175,24 +139,29 @@ echo name
 20//3
 ```
 
-**Conditions**
+**Comparisons**
+
 ```bash
 if 10>5
 if 20==20
+if 15!=10
 ```
 
-**Loops**
+**Iteration**
+
 ```bash
 for i in range(5)
 ```
 
-**Input**
+**User input**
+
 ```bash
 input name Enter your name:
 echo name
 ```
 
-**Filesystem**
+**File operations**
+
 ```bash
 pwd
 ls
@@ -201,9 +170,7 @@ cd projects
 touch hello.txt
 ```
 
----
-
-## ◈ Project Structure
+## 06 / Project Structure
 
 ```text
 OxShell/
@@ -212,22 +179,23 @@ OxShell/
 └── README.md
 ```
 
-## ◈ Requirements
+## 07 / Requirements
 
-- Python 3.10+
+- Python 3.10 or newer
 - Git
-- A terminal
+- Any supported terminal
 
-No external Python packages required.
+No third-party Python packages are required.
 
 ---
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rounded&color=0:292524,50:171717,100:09090b&height=140&section=footer&text=MADE%20BY%20OMNEX&fontSize=30&fontColor=ffffff&animation=fadeIn" width="100%">
-  <br>
-  <b>MADE IN PYTHON 🐍</b>
-  <br>
-  <sub>Built with curiosity. Developed by OmneX.</sub>
-  <br><br>
-  <a href="https://github.com/oxcodexx">GitHub · OX-CODEX</a>
-</p>
+\<p align="center">
+&#x20; \<img src="[https://capsule-render.vercel.app/api?type=rect&height=150&color=0:050505,45:172554,100:050505&section=footer&text=OX%20%E2%80%A2%20SHELL&fontSize=45&fontColor=FFFFFF&fontAlignY=43&desc=OMNEX%20%2F%20PYTHON&descSize=15&descColor=93C5FD&descAlignY=72](https://capsule-render.vercel.app/api?type=rect\&height=150\&color=0:050505,45:172554,100:050505\&section=footer\&text=OX%20%E2%80%A2%20SHELL\&fontSize=45\&fontColor=FFFFFF\&fontAlignY=43\&desc=OMNEX%20%2F%20PYTHON\&descSize=15\&descColor=93C5FD\&descAlignY=72)" width="100%">
+&#x20; \<br>\<br>
+&#x20; \<b>DEVELOPED BY OMNEX\</b>
+&#x20; \<br>
+&#x20; \<sub>OX-CODEX · Python\</sub>
+&#x20; \<br>\<br>
+&#x20; \<a href="[https://github.com/oxcodexx](https://github.com/oxcodexx)">GITHUB PROFILE\</a>
+\</p>
+
