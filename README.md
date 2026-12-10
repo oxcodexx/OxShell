@@ -1,94 +1,96 @@
 # 🜲 OxShell
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rounded&height=260&color=0:020617,20:111827,45:334155,65:1e293b,85:0f172a,100:020617&text=OxShell&fontSize=105&fontColor=FFFFFF&fontAlignY=42&desc=PYTHON%20POWERED%20COMMAND%20LINE%20ENVIRONMENT&descSize=15&descColor=94A3B8&descAlignY=68&animation=fadeIn" width="100%">
+  <img src="https://capsule-render.vercel.app/api?type=rounded&color=0:020617,20:111827,45:334155,70:1e293b,100:09090b&height=240&section=header&text=OxShell&fontSize=100&fontColor=ffffff&fontAlignY=43&desc=MADE%20BY%20OMNEX%20%E2%80%A2%20MADE%20IN%20PYTHON&descSize=15&descColor=94A3B8&descAlignY=72&animation=fadeIn" width="100%">
 </p>
 
 <p align="center">
-  <b>A custom command-line shell built with Python.</b>
+  <b>A small shell. Built from scratch.</b>
   <br>
-  A compact terminal environment with its own commands, variables, calculations and filesystem operations.
+  A Python-powered command-line environment for everyday terminal-style operations.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/BUILT%20BY-OMNEX-111827?style=for-the-badge&logo=github&logoColor=white">
-  <img src="https://img.shields.io/badge/POWERED%20BY-PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/MADE%20BY-OMNEX-111827?style=for-the-badge&logo=github&logoColor=white">
+  <img src="https://img.shields.io/badge/MADE%20IN-PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white">
   <img src="https://img.shields.io/badge/VERSION-1.0-334155?style=for-the-badge">
-  <img src="https://img.shields.io/badge/STATUS-ACTIVE-166534?style=for-the-badge">
+  <img src="https://img.shields.io/badge/DEPENDENCIES-NONE-166534?style=for-the-badge">
 </p>
 
 <p align="center">
   <a href="https://github.com/oxcodexx/OxShell">Repository</a>
-  &nbsp; • &nbsp;
+  &nbsp; ◆ &nbsp;
   <a href="#installation">Installation</a>
-  &nbsp; • &nbsp;
-  <a href="#command-reference">Commands</a>
+  &nbsp; ◆ &nbsp;
+  <a href="#commands">Commands</a>
 </p>
 
 ---
 
-## ◈ Overview
+## ◈ About
 
-OxShell is a lightweight command-line shell developed in Python.
+**OxShell** is a mini command-line shell written in Python.
 
-It provides an interactive environment where users can execute custom commands, manage variables, perform calculations, evaluate comparisons, run basic iterations and interact with the filesystem.
+It comes with variable handling, arithmetic operations, basic conditions, loops and filesystem commands — all inside one simple terminal interface.
 
-Rather than relying entirely on the system shell, OxShell processes user instructions through its own command-handling logic.
-
-The project explores the fundamentals behind command interpreters and command-line environments.
+No complicated setup. Just Python and a terminal.
 
 ## ◈ Features
 
 <table>
   <tr>
     <td width="50%">
-      <h3>⌘ Command Processing</h3>
-      Custom commands handled through an interactive shell.
+      <h3>⌘ Variables</h3>
+      Store and access values.
     </td>
     <td width="50%">
-      <h3>▣ Variable Management</h3>
-      Create, access and delete stored variables.
+      <h3>∑ Arithmetic</h3>
+      Perform mathematical operations.
     </td>
   </tr>
   <tr>
     <td>
-      <h3>∑ Arithmetic Engine</h3>
-      Mathematical operations and calculations.
+      <h3>⑂ Conditions</h3>
+      Compare values using operators.
     </td>
     <td>
-      <h3>⑂ Conditional Logic</h3>
-      Comparisons using different operators.
+      <h3>↻ Loops</h3>
+      Perform basic range iteration.
     </td>
   </tr>
   <tr>
     <td>
-      <h3>↻ Range Iteration</h3>
-      Basic loops using Python-style ranges.
+      <h3>⌨ User Input</h3>
+      Accept input directly in the shell.
     </td>
     <td>
-      <h3>▤ Filesystem Operations</h3>
+      <h3>▤ Filesystem</h3>
       Create, read, copy and remove files.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3>▣ Navigation</h3>
+      Move between directories.
+    </td>
+    <td>
+      <h3>◉ User Information</h3>
+      Display the current username.
     </td>
   </tr>
 </table>
 
+---
+
 ## ◈ Installation
 
-OxShell requires Python 3.10 or newer.
+Choose your platform and get started.
 
-### Supported Platforms
+### 🐧 Linux
 
 <p align="center">
-  <img src="https://cdn.simpleicons.org/linux/FCC624" width="58" alt="Linux">
-  &nbsp;&nbsp;&nbsp;
-  <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Termux.svg" width="58" alt="Termux">
-  &nbsp;&nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/windows11/0078D4" width="58" alt="Windows">
-  &nbsp;&nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/apple/FFFFFF" width="58" alt="macOS">
+  <img src="https://cdn.simpleicons.org/linux/FCC624" width="76" alt="Linux">
 </p>
-
-### 1. Linux
 
 **Ubuntu / Debian**
 
@@ -111,16 +113,20 @@ cd OxShell
 python3 main.py
 ```
 
-### 2. Termux / Android
+### 📱 Termux
 
-Install the required packages:
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Termux.svg" width="76" alt="Termux">
+</p>
+
+Open Termux and run:
 
 ```bash
 pkg update && pkg upgrade
 pkg install python git
 ```
 
-Clone and launch:
+**Clone and launch**
 
 ```bash
 git clone https://github.com/oxcodexx/OxShell.git
@@ -128,13 +134,13 @@ cd OxShell
 python main.py
 ```
 
-### 3. Windows
+### 🪟 Windows
 
-Install Python 3 and Git for Windows.
+<p align="center">
+  <img src="https://cdn.simpleicons.org/windows11/0078D4" width="82" alt="Windows">
+</p>
 
-Make sure Python is added to PATH during installation.
-
-Open PowerShell or Git Bash:
+Install Python and Git, then open PowerShell or Git Bash.
 
 ```powershell
 git clone https://github.com/oxcodexx/OxShell.git
@@ -142,21 +148,25 @@ cd OxShell
 python main.py
 ```
 
-If `python` is not recognized:
+If `python` doesn't work, try:
 
 ```powershell
 py main.py
 ```
 
-### 4. macOS
+### 🍎 macOS
 
-Install Python and Git using Homebrew:
+<p align="center">
+  <img src="https://cdn.simpleicons.org/apple/FFFFFF" width="76" alt="Apple">
+</p>
+
+Install Git and Python 3 if needed:
 
 ```bash
 brew install python git
 ```
 
-Clone and launch:
+**Clone and launch**
 
 ```bash
 git clone https://github.com/oxcodexx/OxShell.git
@@ -166,40 +176,40 @@ python3 main.py
 
 ---
 
-## ◈ Command Reference
+## ◈ Commands
 
 | Command | Description |
 |:---|:---|
-| `echo` | Display text or a stored variable |
-| `x = 10` | Create or update a variable |
-| `len` | Return the length of text or a variable |
-| `type` | Identify a variable's data type |
-| `del` | Delete a stored variable |
-| `input` | Read user input |
-| `if` | Evaluate comparisons |
-| `for` | Iterate over a numeric range |
-| `ls` | List files and directories |
-| `pwd` | Display the current directory |
-| `cd` | Change the working directory |
-| `mkdir` | Create a directory |
+| `echo` | Print text or variables |
+| `x = 10` | Create a variable |
+| `len` | Get text length |
+| `type` | Check variable type |
+| `del` | Delete a variable |
+| `input` | Receive user input |
+| `if` | Compare values |
+| `for` | Iterate over a range |
+| `ls` | List files |
+| `pwd` | Show current directory |
+| `cd` | Change directory |
+| `mkdir` | Create a folder |
 | `touch` | Create a file |
 | `rm` | Remove a file |
-| `cat` | Read and display a file |
+| `cat` | Read a file |
 | `cp` | Copy a file |
-| `whoami` | Display the current username |
+| `whoami` | Show current user |
 | `clear` | Clear the terminal |
 | `q` | Exit OxShell |
 
-## ◈ Usage
+## ◈ Quick Look
 
-### 01 — Variables
+**01 — Variables**
 
 ```text
 name = OmneX
 echo name
 ```
 
-### 02 — Arithmetic
+**02 — Mathematics**
 
 ```text
 2 + 2
@@ -209,28 +219,27 @@ echo name
 20 // 3
 ```
 
-### 03 — Comparisons
+**03 — Conditions**
 
 ```text
 if 10 > 5
 if 20 == 20
-if 15 != 10
 ```
 
-### 04 — Loops
+**04 — Loops**
 
 ```text
 for i in range(5)
 ```
 
-### 05 — User Input
+**05 — Input**
 
 ```text
 input name Enter your name:
 echo name
 ```
 
-### 06 — Filesystem
+**06 — Filesystem**
 
 ```text
 pwd
@@ -242,58 +251,51 @@ touch hello.txt
 
 ---
 
-## ◈ Project Architecture
+## ◈ Project Structure
 
 ```text
 OxShell/
 │
-├── main.py       # Shell implementation
-│
-└── README.md     # Project documentation
+├── main.py
+└── README.md
 ```
-
-The shell implementation is contained in a single Python file, keeping the project lightweight and straightforward to run.
 
 ## ◈ Requirements
 
-| Requirement | Version |
-|:---|:---|
-| Python | 3.10+ |
-| Git | Latest recommended |
-| Terminal | Any compatible terminal |
-| External dependencies | None |
+- Python 3.10+
+- Git
+- A terminal
 
-No third-party Python packages are required.
+**Dependencies:** No external Python packages required.
 
-## ◈ Project Information
+---
 
-| Property | Value |
-|:---|:---|
-| Project | OxShell |
-| Version | 1.0 |
-| Language | Python |
-| Developer | OmneX |
-| Organization | OX-CODEX |
-| Repository | oxcodexx/OxShell |
+## ◈ Support the Developer
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rounded&height=155&color=0:09090b,30:292524,60:78350f,100:451a03&text=BUY%20ME%20A%20COFFEE&fontSize=35&fontColor=ffffff&fontAlignY=43&desc=A%20LITTLE%20COFFEE%20GOES%20A%20LONG%20WAY&descSize=12&descColor=FDE68A&descAlignY=72&animation=fadeIn" width="100%">
+</p>
+
+<p align="center">
+  ☕ <b>Give the developer a coffee.</b>
+  <br>
+  <sub>Every project starts with an idea. Sometimes, a coffee helps too.</sub>
+</p>
 
 ---
 
 ## ◈ Developer
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rounded&height=180&color=0:020617,30:1e293b,60:334155,100:020617&text=OMNEX&fontSize=65&fontColor=FFFFFF&fontAlignY=43&desc=BUILDING%20THROUGH%20CODE.&descSize=14&descColor=94A3B8&descAlignY=70&animation=fadeIn" width="100%">
+  <img src="https://capsule-render.vercel.app/api?type=rounded&height=175&color=0:020617,25:111827,50:334155,75:1e293b,100:020617&text=OMNEX&fontSize=72&fontColor=FFFFFF&fontAlignY=43&desc=DEVELOPED%20BY%20OMNEX&descSize=14&descColor=94A3B8&descAlignY=72&animation=fadeIn" width="100%">
 </p>
 
 <p align="center">
-  <b>Developed by OmneX</b>
-  <br>
-  <sub>OX-CODEX · Independent Python Project</sub>
-  <br><br>
   <a href="https://github.com/oxcodexx">
     <img src="https://img.shields.io/badge/GitHub-OX--CODEX-181717?style=for-the-badge&logo=github&logoColor=white">
   </a>
 </p>
 
 <p align="center">
-  <sub>ENGINEERED WITH PYTHON · BUILT BY OMNEX</sub>
+  <sub>OX-CODEX · INDEPENDENT PYTHON PROJECT</sub>
 </p>
