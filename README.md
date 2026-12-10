@@ -17,13 +17,7 @@
   <img src="https://img.shields.io/badge/DEPENDENCIES-NONE-166534?style=for-the-badge">
 </p>
 
-<p align="center">
-  <a href="https://github.com/oxcodexx/OxShell">Repository</a>
-  &nbsp; ◆ &nbsp;
-  <a href="#installation">Installation</a>
-  &nbsp; ◆ &nbsp;
-  <a href="#commands">Commands</a>
-</p>
+
 
 ---
 
