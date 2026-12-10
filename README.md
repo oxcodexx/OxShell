@@ -277,9 +277,9 @@ OxShell/
 </p>
 
 <p align="center">
-  ☕ <b>Give the developer a coffee.</b>
+  ☕ <b>Buy the developer a coffee.</b>
   <br>
-  <sub>Every project starts with an idea. Sometimes, a coffee helps too.</sub>
+  <sub>Every project starts with an idea. Sometimes, a coffee helps too, hehe</sub>
 </p>
 
 ---
@@ -297,5 +297,5 @@ OxShell/
 </p>
 
 <p align="center">
-  <sub>OX-CODEX · INDEPENDENT PYTHON PROJECT</sub>
+  <sub>THIS IS A NDEPENDENT PYTHON PROJECT</sub>
 </p>
