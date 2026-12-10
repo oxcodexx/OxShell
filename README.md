@@ -131,7 +131,7 @@ python main.py
 ### 🪟 Windows
 
 <p align="center">
-  <img src="https://cdn.simpleicons.org/windows11/0078D4" width="82" alt="Windows">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Windows_logo_-_2021.svg" width="85" alt="Windows 11">
 </p>
 
 Install Python and Git, then open PowerShell or Git Bash.
