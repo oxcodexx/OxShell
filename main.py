@@ -1,10 +1,47 @@
 
 import os
+import re
 import getpass
 import shutil
 import shlex
 
 memory = {}
+
+OPERATORS = ['+', '-', '*', '/', '//', '%', '**']
+COMPARISONS = ['>', '<', '==', '!=', '>=', '<=']
+
+
+def tokenize(raw):
+    lexer = shlex.shlex(
+        raw,
+        posix=True,
+        punctuation_chars='+-*/%<>=!'
+    )
+    lexer.whitespace_split = True
+    lexer.commenters = ''
+
+    tokens = list(lexer)
+
+    result = []
+    i = 0
+
+    while i < len(tokens):
+        token = tokens[i]
+
+        if (
+            token in ['-', '+']
+            and i + 1 < len(tokens)
+            and re.fullmatch(r'\d+(?:\.\d*)?|\.\d+', tokens[i + 1])
+            and (not result or result[-1] in OPERATORS + ['=', *COMPARISONS])
+        ):
+            result.append(token + tokens[i + 1])
+            i += 2
+        else:
+            result.append(token)
+            i += 1
+
+    return result
+
 
 def get_value(value):
     if value in memory:
@@ -16,7 +53,20 @@ def get_value(value):
         try:
             return float(value)
         except ValueError:
-            raise ValueError
+            raise ValueError('Invalid number')
+
+
+def show_type(value):
+    try:
+        int(value)
+        return 'int'
+    except ValueError:
+        try:
+            float(value)
+            return 'float'
+        except ValueError:
+            return 'str'
+
 
 while True:
     try:
@@ -25,56 +75,70 @@ while True:
         if not raw:
             continue
 
-        cmd = shlex.split(raw)
+        # Assignment 
+        assignment = re.match(
+            r'^([A-Za-z_]\w*)\s*=(?!=)\s*(.*)$',
+            raw
+        )
+
+        if assignment:
+            var_name = assignment.group(1)
+            var_value = assignment.group(2).strip()
+
+            if not var_value:
+                print('Missing value')
+                continue
+
+            parts = shlex.split(var_value)
+            memory[var_name] = ' '.join(parts)
+            continue
+
+        
+        if raw.startswith('echo '):
+            parts = shlex.split(raw)
+
+            if len(parts) == 2 and parts[1] in memory:
+                print(memory[parts[1]])
+            else:
+                print(' '.join(parts[1:]))
+            continue
+
+        cmd = tokenize(raw)
 
         if not cmd:
             continue
 
         # Exit
-        if cmd[0] == 'q':
+        if cmd[0] in ['q', 'exit']:
             break
 
-        # Variables
-        elif len(cmd) >= 3 and cmd[1] == '=':
-            var_name = cmd[0]
-            var_value = ' '.join(cmd[2:])
-            memory[var_name] = var_value
-
-        # Echo
-        elif cmd[0] == 'echo':
-            if len(cmd) < 2:
-                print()
-            elif len(cmd) == 2 and cmd[1] in memory:
-                print(memory[cmd[1]])
-            else:
-                print(' '.join(cmd[1:]))
-
         # Arithmetic
-        elif len(cmd) == 3 and cmd[1] in ['+', '-', '*', '/', '//', '%', '**']:
+        elif len(cmd) == 3 and cmd[1] in OPERATORS:
             a = get_value(cmd[0])
             b = get_value(cmd[2])
 
-            if cmd[1] == '+':
-                print(a + b)
-            elif cmd[1] == '-':
-                print(a - b)
-            elif cmd[1] == '*':
-                print(a * b)
-            elif cmd[1] == '/':
-                print(a / b)
-            elif cmd[1] == '//':
-                print(a // b)
-            elif cmd[1] == '%':
-                print(a % b)
-            elif cmd[1] == '**':
-                print(a ** b)
+            operations = {
+                '+': lambda: a + b,
+                '-': lambda: a - b,
+                '*': lambda: a * b,
+                '/': lambda: a / b,
+                '//': lambda: a // b,
+                '%': lambda: a % b,
+                '**': lambda: a ** b
+            }
+
+            print(operations[cmd[1]]())
 
         # Conditions
         elif cmd[0] == 'if' and len(cmd) == 4:
             a = get_value(cmd[1])
             b = get_value(cmd[3])
 
-            operators = {
+            if cmd[2] not in COMPARISONS:
+                print('Invalid operator')
+                continue
+
+            comparisons = {
                 '>': a > b,
                 '<': a < b,
                 '==': a == b,
@@ -83,14 +147,16 @@ while True:
                 '<=': a <= b
             }
 
-            if cmd[2] in operators:
-                print(operators[cmd[2]])
-            else:
-                print('Invalid operator')
+            print(comparisons[cmd[2]])
 
         # For loop
         elif cmd[0] == 'for':
-            if len(cmd) != 4 or cmd[2] != 'in' or not cmd[3].startswith('range(') or not cmd[3].endswith(')'):
+            if (
+                len(cmd) != 4
+                or cmd[2] != 'in'
+                or not cmd[3].startswith('range(')
+                or not cmd[3].endswith(')')
+            ):
                 print('Usage: for i in range(5)')
                 continue
 
@@ -130,23 +196,11 @@ while True:
                 print('Missing variable name')
                 continue
 
-            value = cmd[1]
-
-            if value not in memory:
+            if cmd[1] not in memory:
                 print('Variable not defined')
                 continue
 
-            value = memory[value]
-
-            try:
-                int(value)
-                print('int')
-            except ValueError:
-                try:
-                    float(value)
-                    print('float')
-                except ValueError:
-                    print('str')
+            print(show_type(memory[cmd[1]]))
 
         # Delete variable
         elif cmd[0] == 'del':
@@ -174,7 +228,11 @@ while True:
 
         # Change directory
         elif cmd[0] == 'cd':
-            path = os.path.expanduser(cmd[1]) if len(cmd) > 1 else os.path.expanduser('~')
+            path = (
+                os.path.expanduser(cmd[1])
+                if len(cmd) > 1
+                else os.path.expanduser('~')
+            )
 
             if os.path.isdir(path):
                 os.chdir(path)
@@ -189,8 +247,8 @@ while True:
 
             folder = cmd[1]
 
-            if os.path.isdir(folder):
-                print('Folder already exists')
+            if os.path.exists(folder):
+                print('Path already exists')
             else:
                 os.makedirs(folder)
 
@@ -231,11 +289,12 @@ while True:
 
             if os.path.isfile(file):
                 with open(file, 'r', encoding='utf-8') as f:
-                    print(f.read())
+                    for line in f:
+                        print(line, end='')
             else:
                 print('File not found')
 
-        # User
+        # Current user
         elif cmd[0] == 'whoami':
             print(getpass.getuser())
 
@@ -258,7 +317,7 @@ while True:
             print('Unknown command:', ' '.join(cmd))
 
     except KeyboardInterrupt:
-        print('\nTerminal exit')
+        print('\nTerminal interrupted')
         break
 
     except EOFError:
@@ -271,11 +330,15 @@ while True:
     except KeyError as e:
         print('Variable not defined:', e)
 
-    except ValueError:
-        print('Invalid value')
+    except ValueError as e:
+        print('Invalid value:', e)
 
     except ZeroDivisionError:
         print('Cannot divide by zero')
 
     except OSError as e:
         print('System error:', e)
+
+    except Exception as e:
+        print('Unexpected error:', e)
+
